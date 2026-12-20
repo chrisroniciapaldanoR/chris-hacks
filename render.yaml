@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: giftguard-ai
+    runtime: python
+    plan: starter
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "python run.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: giftguard-data
+      mountPath: /var/data
+      sizeGB: 1
